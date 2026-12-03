@@ -1,0 +1,813 @@
+{
+ "types": [
+  {
+   "id": "ch7-force",
+   "name": "Force autorisée (chapitre VII)",
+   "color": "#E8553E"
+  },
+  {
+   "id": "ch7-embargo",
+   "name": "Embargo / zone d'exclusion (chapitre VII)",
+   "color": "#F2A900"
+  }
+ ],
+ "missions": [
+  {
+   "uid": "ch7-84-unc-corée",
+   "acronym": "UNC Corée",
+   "name": "Commandement des Nations unies (dirigé par les États-Unis)",
+   "type": "ch7-force",
+   "start": 1950,
+   "end": 1953,
+   "countries": [
+    "South Korea"
+   ],
+   "hq": "",
+   "mandate": "Résolution 84 (1950), chapitre VII",
+   "about": "Chapitre VII non cité explicitement ; commandement toujours en place après l'armistice.",
+   "url": "https://undocs.org/fr/S/RES/84(1950)"
+  },
+  {
+   "uid": "ch7-678-golfe-1991",
+   "acronym": "Golfe 1991",
+   "name": "Coalition de la guerre du Golfe",
+   "type": "ch7-force",
+   "start": 1990,
+   "end": 1991,
+   "countries": [
+    "Kuwait",
+    "Iraq"
+   ],
+   "hq": "",
+   "mandate": "Résolution 678 (1990), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/678(1990)"
+  },
+  {
+   "uid": "ch7-770-aide-bosnie",
+   "acronym": "Aide Bosnie",
+   "name": "Acheminement de l'aide humanitaire",
+   "type": "ch7-force",
+   "start": 1992,
+   "end": 1995,
+   "countries": [
+    "Bosnia and Herz."
+   ],
+   "hq": "",
+   "mandate": "Résolution 770 (1992), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/770(1992)"
+  },
+  {
+   "uid": "ch7-794-unitaf",
+   "acronym": "UNITAF",
+   "name": "Force d'intervention unifiée (dirigée par les États-Unis)",
+   "type": "ch7-force",
+   "start": 1992,
+   "end": 1993,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 794 (1992), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/794(1992)"
+  },
+  {
+   "uid": "ch7-836-otan-zones-de-sécurité",
+   "acronym": "OTAN zones de sécurité",
+   "name": "Appui aérien de l'OTAN aux zones de sécurité",
+   "type": "ch7-force",
+   "start": 1993,
+   "end": 1995,
+   "countries": [
+    "Bosnia and Herz."
+   ],
+   "hq": "",
+   "mandate": "Résolution 836 (1993), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/836(1993)"
+  },
+  {
+   "uid": "ch7-929-turquoise",
+   "acronym": "Turquoise",
+   "name": "Opération Turquoise (France)",
+   "type": "ch7-force",
+   "start": 1994,
+   "end": 1994,
+   "countries": [
+    "Rwanda"
+   ],
+   "hq": "",
+   "mandate": "Résolution 929 (1994), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/929(1994)"
+  },
+  {
+   "uid": "ch7-940-mnf-haïti",
+   "acronym": "MNF Haïti",
+   "name": "Force multinationale (dirigée par les États-Unis)",
+   "type": "ch7-force",
+   "start": 1994,
+   "end": 1995,
+   "countries": [
+    "Haiti"
+   ],
+   "hq": "",
+   "mandate": "Résolution 940 (1994), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/940(1994)"
+  },
+  {
+   "uid": "ch7-1031-ifor",
+   "acronym": "IFOR",
+   "name": "Force de mise en œuvre (OTAN)",
+   "type": "ch7-force",
+   "start": 1995,
+   "end": 1996,
+   "countries": [
+    "Bosnia and Herz."
+   ],
+   "hq": "",
+   "mandate": "Résolution 1031 (1995), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1031(1995)"
+  },
+  {
+   "uid": "ch7-1080-mnf-zaïre",
+   "acronym": "MNF Zaïre",
+   "name": "Force multinationale humanitaire (dirigée par le Canada)",
+   "type": "ch7-force",
+   "start": 1996,
+   "end": 1996,
+   "countries": [
+    "Dem. Rep. Congo"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1080 (1996), chapitre VII",
+   "about": "Autorisée mais jamais pleinement déployée.",
+   "url": "https://undocs.org/fr/S/RES/1080(1996)"
+  },
+  {
+   "uid": "ch7-1088-sfor",
+   "acronym": "SFOR",
+   "name": "Force de stabilisation (OTAN)",
+   "type": "ch7-force",
+   "start": 1996,
+   "end": 2004,
+   "countries": [
+    "Bosnia and Herz."
+   ],
+   "hq": "",
+   "mandate": "Résolution 1088 (1996), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1088(1996)"
+  },
+  {
+   "uid": "ch7-1101-alba",
+   "acronym": "Alba",
+   "name": "Opération Alba (Italie)",
+   "type": "ch7-force",
+   "start": 1997,
+   "end": 1997,
+   "countries": [
+    "Albania"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1101 (1997), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1101(1997)"
+  },
+  {
+   "uid": "ch7-1125-misab",
+   "acronym": "MISAB",
+   "name": "Mission interafricaine de surveillance des accords de Bangui",
+   "type": "ch7-force",
+   "start": 1997,
+   "end": 1998,
+   "countries": [
+    "Central African Rep."
+   ],
+   "hq": "",
+   "mandate": "Résolution 1125 (1997), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1125(1997)"
+  },
+  {
+   "uid": "ch7-1244-kfor",
+   "acronym": "KFOR",
+   "name": "Force pour le Kosovo (OTAN)",
+   "type": "ch7-force",
+   "start": 1999,
+   "end": null,
+   "countries": [
+    "Kosovo"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1244 (1999), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1244(1999)"
+  },
+  {
+   "uid": "ch7-1264-interfet",
+   "acronym": "INTERFET",
+   "name": "Force internationale au Timor oriental (Australie)",
+   "type": "ch7-force",
+   "start": 1999,
+   "end": 2000,
+   "countries": [
+    "Timor-Leste"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1264 (1999), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1264(1999)"
+  },
+  {
+   "uid": "ch7-1386-fias",
+   "acronym": "FIAS",
+   "name": "Force internationale d'assistance à la sécurité",
+   "type": "ch7-force",
+   "start": 2001,
+   "end": 2014,
+   "countries": [
+    "Afghanistan"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1386 (2001), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1386(2001)"
+  },
+  {
+   "uid": "ch7-1464-cedeao-+-licorne",
+   "acronym": "CEDEAO + Licorne",
+   "name": "Forces de la CEDEAO et opération Licorne (France)",
+   "type": "ch7-force",
+   "start": 2003,
+   "end": 2015,
+   "countries": [
+    "Côte d'Ivoire"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1464 (2003), chapitre VII",
+   "about": "La CEDEAO agit aussi au titre du chapitre VIII ; Licorne jusqu'en 2015.",
+   "url": "https://undocs.org/fr/S/RES/1464(2003)"
+  },
+  {
+   "uid": "ch7-1484-artémis",
+   "acronym": "Artémis",
+   "name": "Opération Artémis (UE)",
+   "type": "ch7-force",
+   "start": 2003,
+   "end": 2003,
+   "countries": [
+    "Dem. Rep. Congo"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1484 (2003), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1484(2003)"
+  },
+  {
+   "uid": "ch7-1497-ecomil",
+   "acronym": "ECOMIL",
+   "name": "Force multinationale au Liberia",
+   "type": "ch7-force",
+   "start": 2003,
+   "end": 2003,
+   "countries": [
+    "Liberia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1497 (2003), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1497(2003)"
+  },
+  {
+   "uid": "ch7-1511-mnf-i",
+   "acronym": "MNF-I",
+   "name": "Force multinationale en Irak",
+   "type": "ch7-force",
+   "start": 2003,
+   "end": 2008,
+   "countries": [
+    "Iraq"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1511 (2003), chapitre VII",
+   "about": "L'invasion de mars 2003 n'avait pas été autorisée.",
+   "url": "https://undocs.org/fr/S/RES/1511(2003)"
+  },
+  {
+   "uid": "ch7-1529-mif-haïti",
+   "acronym": "MIF Haïti",
+   "name": "Force intérimaire multinationale",
+   "type": "ch7-force",
+   "start": 2004,
+   "end": 2004,
+   "countries": [
+    "Haiti"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1529 (2004), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1529(2004)"
+  },
+  {
+   "uid": "ch7-1575-eufor-althea",
+   "acronym": "EUFOR Althea",
+   "name": "EUFOR Althea",
+   "type": "ch7-force",
+   "start": 2004,
+   "end": null,
+   "countries": [
+    "Bosnia and Herz."
+   ],
+   "hq": "",
+   "mandate": "Résolution 1575 (2004), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1575(2004)"
+  },
+  {
+   "uid": "ch7-1671-eufor-rd-congo",
+   "acronym": "EUFOR RD Congo",
+   "name": "EUFOR RD Congo",
+   "type": "ch7-force",
+   "start": 2006,
+   "end": 2006,
+   "countries": [
+    "Dem. Rep. Congo"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1671 (2006), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1671(2006)"
+  },
+  {
+   "uid": "ch7-1744-amisom",
+   "acronym": "AMISOM",
+   "name": "Mission de l'Union africaine en Somalie",
+   "type": "ch7-force",
+   "start": 2007,
+   "end": 2022,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1744 (2007), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1744(2007)"
+  },
+  {
+   "uid": "ch7-1778-eufor-tchad-rca",
+   "acronym": "EUFOR Tchad/RCA",
+   "name": "EUFOR Tchad/RCA",
+   "type": "ch7-force",
+   "start": 2007,
+   "end": 2009,
+   "countries": [
+    "Chad",
+    "Central African Rep."
+   ],
+   "hq": "",
+   "mandate": "Résolution 1778 (2007), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1778(2007)"
+  },
+  {
+   "uid": "ch7-1973-libye-2011",
+   "acronym": "Libye 2011",
+   "name": "Protection des civils et zone d'exclusion aérienne",
+   "type": "ch7-force",
+   "start": 2011,
+   "end": 2011,
+   "countries": [
+    "Libya"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1973 (2011), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1973(2011)"
+  },
+  {
+   "uid": "ch7-2085-misma",
+   "acronym": "MISMA",
+   "name": "Mission internationale de soutien au Mali (AFISMA)",
+   "type": "ch7-force",
+   "start": 2012,
+   "end": 2013,
+   "countries": [
+    "Mali"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2085 (2012), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2085(2012)"
+  },
+  {
+   "uid": "ch7-2100-forces-françaises-mali",
+   "acronym": "Forces françaises Mali",
+   "name": "Forces françaises en appui de la MINUSMA",
+   "type": "ch7-force",
+   "start": 2013,
+   "end": 2022,
+   "countries": [
+    "Mali"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2100 (2013), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2100(2013)"
+  },
+  {
+   "uid": "ch7-2127-misca-+-sangaris",
+   "acronym": "MISCA + Sangaris",
+   "name": "MISCA (Union africaine) et opération Sangaris (France)",
+   "type": "ch7-force",
+   "start": 2013,
+   "end": 2016,
+   "countries": [
+    "Central African Rep."
+   ],
+   "hq": "",
+   "mandate": "Résolution 2127 (2013), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2127(2013)"
+  },
+  {
+   "uid": "ch7-2134-eufor-rca",
+   "acronym": "EUFOR RCA",
+   "name": "EUFOR RCA",
+   "type": "ch7-force",
+   "start": 2014,
+   "end": 2015,
+   "countries": [
+    "Central African Rep."
+   ],
+   "hq": "",
+   "mandate": "Résolution 2134 (2014), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2134(2014)"
+  },
+  {
+   "uid": "ch7-2628-atmis",
+   "acronym": "ATMIS",
+   "name": "Mission de transition de l'Union africaine en Somalie",
+   "type": "ch7-force",
+   "start": 2022,
+   "end": 2024,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2628 (2022), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2628(2022)"
+  },
+  {
+   "uid": "ch7-2699-mss",
+   "acronym": "MSS",
+   "name": "Mission multinationale d'appui à la sécurité (Kenya)",
+   "type": "ch7-force",
+   "start": 2023,
+   "end": 2025,
+   "countries": [
+    "Haiti"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2699 (2023), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2699(2023)"
+  },
+  {
+   "uid": "ch7-2767-aussom",
+   "acronym": "AUSSOM",
+   "name": "Mission d'appui et de stabilisation de l'UA en Somalie",
+   "type": "ch7-force",
+   "start": 2025,
+   "end": null,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2767 (2024), chapitre VII",
+   "about": "Autorisée jusqu'au 31/12/2026.",
+   "url": "https://undocs.org/fr/S/RES/2767(2024)"
+  },
+  {
+   "uid": "ch7-2793-gsf",
+   "acronym": "GSF",
+   "name": "Force de répression des gangs",
+   "type": "ch7-force",
+   "start": 2025,
+   "end": null,
+   "countries": [
+    "Haiti"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2793 (2025), chapitre VII",
+   "about": "Mandat prolongé jusqu'au 31/03/2027 (résolution 2829).",
+   "url": "https://undocs.org/fr/S/RES/2793(2025)"
+  },
+  {
+   "uid": "ch7-221-patrouille-de-beira",
+   "acronym": "Patrouille de Beira",
+   "name": "Patrouille de Beira (Royaume-Uni)",
+   "type": "ch7-embargo",
+   "start": 1966,
+   "end": 1975,
+   "countries": [
+    "Mozambique",
+    "Zimbabwe"
+   ],
+   "hq": "",
+   "mandate": "Résolution 221 (1966), chapitre VII",
+   "about": "Chapitre VII reconnu a posteriori.",
+   "url": "https://undocs.org/fr/S/RES/221(1966)"
+  },
+  {
+   "uid": "ch7-665-interdiction-irak",
+   "acronym": "Interdiction Irak",
+   "name": "Interdiction navale",
+   "type": "ch7-embargo",
+   "start": 1990,
+   "end": 2003,
+   "countries": [
+    "Iraq",
+    "Kuwait"
+   ],
+   "hq": "",
+   "mandate": "Résolution 665 (1990), chapitre VII",
+   "about": "Chapitre VII implicite.",
+   "url": "https://undocs.org/fr/S/RES/665(1990)"
+  },
+  {
+   "uid": "ch7-787-blocus-yougoslavie",
+   "acronym": "Blocus Yougoslavie",
+   "name": "Blocus naval (puis Sharp Guard)",
+   "type": "ch7-embargo",
+   "start": 1992,
+   "end": 1996,
+   "countries": [
+    "Serbia",
+    "Montenegro"
+   ],
+   "hq": "",
+   "mandate": "Résolution 787 (1992), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/787(1992)"
+  },
+  {
+   "uid": "ch7-816-deny-flight",
+   "acronym": "Deny Flight",
+   "name": "Zone d'exclusion aérienne (OTAN)",
+   "type": "ch7-embargo",
+   "start": 1993,
+   "end": 1995,
+   "countries": [
+    "Bosnia and Herz."
+   ],
+   "hq": "",
+   "mandate": "Résolution 816 (1993), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/816(1993)"
+  },
+  {
+   "uid": "ch7-875-embargo-haïti",
+   "acronym": "Embargo Haïti",
+   "name": "Embargo naval",
+   "type": "ch7-embargo",
+   "start": 1993,
+   "end": 1994,
+   "countries": [
+    "Haiti"
+   ],
+   "hq": "",
+   "mandate": "Résolution 875 (1993), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/875(1993)"
+  },
+  {
+   "uid": "ch7-917-embargo-haïti-(2)",
+   "acronym": "Embargo Haïti (2)",
+   "name": "Embargo naval renforcé",
+   "type": "ch7-embargo",
+   "start": 1994,
+   "end": 1994,
+   "countries": [
+    "Haiti"
+   ],
+   "hq": "",
+   "mandate": "Résolution 917 (1994), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/917(1994)"
+  },
+  {
+   "uid": "ch7-1132-embargo-sierra-leone",
+   "acronym": "Embargo Sierra Leone",
+   "name": "Embargo pétrole et armes (ECOMOG)",
+   "type": "ch7-embargo",
+   "start": 1997,
+   "end": 1998,
+   "countries": [
+    "Sierra Leone"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1132 (1997), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1132(1997)"
+  },
+  {
+   "uid": "ch7-1816-piraterie-(mer)",
+   "acronym": "Piraterie (mer)",
+   "name": "Lutte contre la piraterie",
+   "type": "ch7-embargo",
+   "start": 2008,
+   "end": 2022,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1816 (2008), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1816(2008)"
+  },
+  {
+   "uid": "ch7-1851-piraterie-(terre)",
+   "acronym": "Piraterie (terre)",
+   "name": "Lutte contre la piraterie, y compris à terre",
+   "type": "ch7-embargo",
+   "start": 2008,
+   "end": 2022,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 1851 (2008), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/1851(2008)"
+  },
+  {
+   "uid": "ch7-2146-pétrole-libye",
+   "acronym": "Pétrole Libye",
+   "name": "Inspection des navires (pétrole illicite)",
+   "type": "ch7-embargo",
+   "start": 2014,
+   "end": null,
+   "countries": [
+    "Libya"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2146 (2014), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2146(2014)"
+  },
+  {
+   "uid": "ch7-2182-charbon-somalie",
+   "acronym": "Charbon Somalie",
+   "name": "Inspection des navires (charbon et armes)",
+   "type": "ch7-embargo",
+   "start": 2014,
+   "end": null,
+   "countries": [
+    "Somalia"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2182 (2014), chapitre VII",
+   "about": "Date de fin à vérifier.",
+   "url": "https://undocs.org/fr/S/RES/2182(2014)"
+  },
+  {
+   "uid": "ch7-2240-migrants-libye",
+   "acronym": "Migrants Libye",
+   "name": "Lutte contre le trafic de migrants (Sophia)",
+   "type": "ch7-embargo",
+   "start": 2015,
+   "end": null,
+   "countries": [
+    "Libya"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2240 (2015), chapitre VII",
+   "about": "Date de fin à vérifier.",
+   "url": "https://undocs.org/fr/S/RES/2240(2015)"
+  },
+  {
+   "uid": "ch7-2292-irini",
+   "acronym": "Irini",
+   "name": "Inspection pour l'embargo sur les armes (Sophia puis Irini)",
+   "type": "ch7-embargo",
+   "start": 2016,
+   "end": null,
+   "countries": [
+    "Libya"
+   ],
+   "hq": "",
+   "mandate": "Résolution 2292 (2016), chapitre VII",
+   "about": "",
+   "url": "https://undocs.org/fr/S/RES/2292(2016)"
+  }
+ ],
+ "chapter7_un_ops": {
+  "ONUC": [
+   161,
+   1961,
+   "non cité"
+  ],
+  "UNPROFOR": [
+   807,
+   1993,
+   "en partie"
+  ],
+  "UNOSOM II": [
+   814,
+   1993,
+   ""
+  ],
+  "UNTAES": [
+   1037,
+   1996,
+   ""
+  ],
+  "UNMIK": [
+   1244,
+   1999,
+   ""
+  ],
+  "UNAMSIL": [
+   1270,
+   1999,
+   ""
+  ],
+  "UNTAET": [
+   1272,
+   1999,
+   ""
+  ],
+  "MONUC": [
+   1291,
+   2000,
+   ""
+  ],
+  "UNMIL": [
+   1509,
+   2003,
+   ""
+  ],
+  "UNOCI": [
+   1528,
+   2004,
+   ""
+  ],
+  "MINUSTAH": [
+   1542,
+   2004,
+   "en partie"
+  ],
+  "ONUB": [
+   1545,
+   2004,
+   ""
+  ],
+  "UNMIS": [
+   1590,
+   2005,
+   "en partie"
+  ],
+  "UNAMID": [
+   1769,
+   2007,
+   "en partie"
+  ],
+  "MINURCAT": [
+   1861,
+   2009,
+   ""
+  ],
+  "MONUSCO": [
+   1925,
+   2010,
+   ""
+  ],
+  "UNISFA": [
+   1990,
+   2011,
+   "en partie"
+  ],
+  "UNMISS": [
+   1996,
+   2011,
+   ""
+  ],
+  "MINUSMA": [
+   2100,
+   2013,
+   ""
+  ],
+  "MINUSCA": [
+   2149,
+   2014,
+   ""
+  ]
+ }
+}
