@@ -119,7 +119,7 @@ data.nsgt=NS.map(([iso,feature,region,periods,admin,area,pop,note,lat,lng])=>{
   const names={}; for(const l of ['en','fr','es','ru','zh','ar']) names[l]=NSNAME[l]?.[iso]||(l==='en'?iso:(B.fix[l]?.[iso]||CI.getName(iso,l,{select:'official'})));
   return {id:iso,name:names.en,names,feature,region,periods,admin,area,pop,note,lat,lng};
 });
-data.dataVersion=13;
+data.dataVersion=14;
 for(const f of out) delete f.properties.iso;
 for(const l in STATUS_UI) Object.assign(B.ui[l],STATUS_UI[l]);
 const bundle={status,adm,admNote,ui:B.ui,notes:B.notes,cities:B.cities,countries};

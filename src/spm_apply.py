@@ -209,6 +209,30 @@ for t in D['types']:
     if t['id'] in ('pko', 'sup'): t['cat'] = 'un'
 for m in D['missions']:
     if m['acronym'] == 'MINURSO': m['endDate'] = '2026-10-31'
+# one country per mission: the headquarters country; other countries kept as 'area' (area of operations)
+HQC = {'UNFICYP':'Cyprus','UNISFA':'Sudan','UNMOGIP':'Pakistan','UNTSO':'Israel','UNIIMOG':'Iraq','UNIKOM':'Iraq','UNPROFOR':'Croatia',
+ 'UNOSOM I':'Somalia','UNOSOM II':'Somalia','UNMEE':'Eritrea','UNMIS':'Sudan','MINURCAT':'Chad','UNIPOM':'Pakistan','UNGOMAP':'Afghanistan',
+ 'ONUCA':'Honduras','UNOMUR':'Uganda','UNASOG':'Chad','Gulf War 1991':'Kuwait','EUFOR Chad/CAR':'Chad','Beira Patrol':'Mozambique',
+ 'Iraq interdiction':'Iraq','Yugoslavia blockade':'Serbia','Special Envoys for the Balkans':'Serbia','UN Commission for Ruanda-Urundi':'Burundi',
+ 'UN Plebiscite Commissioner for the Cameroons':'Cameroon','Special Envoy to Cameroon and Nigeria':'Cameroon','Goodwill Mission to Cameroon and Nigeria':'Cameroon',
+ 'CNMC':'Senegal','Special Envoy to the Great Lakes Region':'Kenya','UN–Organization of African Unity Special Repr':'Kenya','Representative for the Great Lakes Region':'Kenya',
+ 'Office of the Special Envoy for the Lord’s Re':'Uganda','Office of the Special Envoy for the Great Lak':'Kenya','Office of the Special Envoy for the Horn of A':'Kenya',
+ 'UNCIP':'Pakistan','UNRIP':'Pakistan','Representative in the matter of withdrawal of':'Pakistan','Special Representative under Security Council':'Iraq',
+ 'Special Representative for the Iran–Iraq Conf':'Iraq','UN Coordinator for the return of property fro':'Kuwait','UN High-Level Coordinator pursuant to paragra':'Kuwait',
+ 'UN Mediator in Palestine':'Israel','Personal Representative in Jerusalem':'Israel','UNMEM':'Cyprus','UNSCO':'Israel','SEMG':'Kenya',
+ 'Office of the Special Envoy for Sudan and Sou':'Ethiopia','Office of the Special Envoy for the Sahel':'Senegal','Personal Envoy to Yugoslavia':'Serbia',
+ 'Senior Representative 2792':'Iraq'}
+miss = []
+for m in D['missions']:
+    cs = [c for c in m['countries'] if c not in ('Cyprus (north)', 'Somaliland')] or m['countries']
+    if len(cs) > 1:
+        k = next((k for k in HQC if m['acronym'].startswith(k)), None)
+        if not k: miss.append(m['acronym']); continue
+        h = HQC[k]
+        m['area'] = [c for c in cs if c != h]
+        m['countries'] = [h]
+    else: m['countries'] = cs
+print('no HQ choice for:', miss)
 json.dump(D, open('data_i18n.json', 'w'), ensure_ascii=False)
 from collections import Counter
 print('SPMs:', len(new), Counter(m['type'] for m in new), 'active 2026:', Counter(m['type'] for m in new if m['end'] is None or m['end'] >= 2026))
