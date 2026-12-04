@@ -51,6 +51,8 @@
   #loader .lt { color:#7fc8f0; font:600 13px "Segoe UI",system-ui,sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
   @keyframes lgspin { from { transform:translateX(-15.5px); } to { transform:translateX(0); } }
   body.viewonly #editBtn, body.viewonly #bordersBtn, body.viewonly #menuBtn { display:none !important; }
+  /* Non-Self-Governing Territories: option removed from the interface for now */
+  #nsgtSec, .nsbtn { display:none !important; }
   /* panels switch */
   #panelsBtn { display:inline-flex; align-items:center; gap:7px; }
   #panelsBtn .sw2 { width:26px; height:15px; border-radius:9px; background:rgba(255,255,255,.18); position:relative; flex:none; transition:background .15s; }
@@ -276,7 +278,7 @@
     <div id="types"></div>
     <button class="btn sm" id="addType" data-i18n="newType"></button>
   </div>
-  <div class="sec"><h2 data-i18n="nsgtSection"></h2>
+  <div class="sec" id="nsgtSec" hidden><h2 data-i18n="nsgtSection"></h2>
     <label class="type-row" style="cursor:pointer;padding:2px"><input type="checkbox" id="nsgtChk" style="accent-color:#2ee0d0"><span style="color:#2ee0d0;font-size:13px">◆</span><span id="nsgtLbl" style="flex:1"></span></label>
     <button class="btn sm" id="nsgtListBtn" data-i18n="nsgtList" style="margin-top:4px"></button></div>
   <div class="sec"><h2 data-i18n="category" style="display:none"></h2>
