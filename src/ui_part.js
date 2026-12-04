@@ -101,6 +101,8 @@ el.addEventListener('pointerdown', () => globe.controls().autoRotate = false);
 addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); drawHist(); });
 // phone layout: filters drawer, one panel at a time
 const isPhone = () => matchMedia('(max-width: 820px)').matches;
+document.getElementById('panelsBtn').onclick = function () { const off = document.body.classList.toggle('panels-off'); this.classList.toggle('on', !off); this.setAttribute('aria-pressed', !off); if (off) document.body.classList.remove('side-open'); try { localStorage.setItem('un-peace-globe-panels', off ? 'off' : 'on'); } catch (e) {} };
+(() => { let v = null; try { v = localStorage.getItem('un-peace-globe-panels'); } catch (e) {} const b = document.getElementById('panelsBtn'); if (v === 'off') document.body.classList.add('panels-off'); b.classList.toggle('on', v !== 'off'); })();
 document.getElementById('sideBtn').onclick = () => { document.body.classList.toggle('side-open'); if (document.body.classList.contains('side-open')) document.getElementById('card').classList.remove('open'); };
 new MutationObserver(() => { if (isPhone() && document.getElementById('card').classList.contains('open')) document.body.classList.remove('side-open'); })
   .observe(document.getElementById('card'), { attributes: true, attributeFilter: ['class'] });
@@ -122,27 +124,28 @@ function markerEl(d) {
     return div;
   }
   if (d.base) { const div = document.createElement('div');
-    div.style.cssText = `width:7px;height:7px;border-radius:50%;background:${d.color};box-shadow:0 0 0 2px rgba(6,16,28,.85),0 0 6px ${d.color};transform:translate(-50%,-50%);pointer-events:none`;
+    div.style.cssText = `width:6px;height:6px;border-radius:50%;background:#d6f1ff;box-shadow:0 0 0 2px rgba(6,16,28,.8),0 0 8px #9fdcff;transform:translate(-50%,-50%);pointer-events:none`;
     return div; }
-  // label floating above the country, on top of its stem
-  const MAX = 2, ms = d.missions, div = document.createElement('div');
-  const short = t => {
-    if (t.length <= 16) return t;
-    const R = [[/(?:Envoy|Representative|Adviser)\b.*?\b(?:for|on|to|in)\s+(?:the\s+)?(.+)$/i, 'Envoy · '], [/^Panel of Experts.*?\b(?:on|for)\s+(?:the\s+)?(.+)$/i, 'Panel · '],
-      [/^Group of Experts.*?\bon\s+(?:the\s+)?(.+)$/i, 'Experts · '], [/^Support to the (.+)$/i, '']];
-    for (const [re, p] of R) { const m = t.match(re); if (m) { t = p + m[1].replace(/Democratic Republic of the Congo/, 'DRC').replace(/ Region$/, ''); break; } }
-    return t.length > 22 ? t.slice(0, 21).trimEnd() + '…' : t; };
-  div.className = 'pin';
-  div.innerHTML = ms.slice(0, MAX).map(m => `<span style="--c:${typeOf(m.type).color}">${esc(short(L(m, 'acronym')))}</span>`).join('')
-    + (ms.length > MAX ? `<span class="more">+${ms.length - MAX}</span>` : '');
-  div.onmouseenter = () => { div.classList.add('hot'); showTip(`<b>${esc(CN(d.country))}</b><br>` + ms.map(m => `<span style="color:${typeOf(m.type).color}">●</span> ${esc(L(m, 'acronym'))} <span style="color:#97abbd">${esc(TN(typeOf(m.type)))}</span>`).join('<br>')); };
+  // 3D badges floating above the country: blue helmet (peacekeeping), DPPA (SPMs), hexagons (support), shield (non-UN)
+  const ms = d.missions, kinds = [];
+  ms.forEach(m => { const k = KIND(m); let g = kinds.find(x => x.k === k); if (!g) kinds.push(g = { k, ms:[] }); g.ms.push(m); });
+  kinds.sort((a, b) => KORDER.indexOf(a.k) - KORDER.indexOf(b.k));
+  const div = document.createElement('div'); div.className = 'pin3d';
+  div.style.setProperty('--dl', (-(stemAlt(d.country) * 40) % 3).toFixed(2) + 's');
+  div.innerHTML = kinds.map(g => `<span class="coin k-${g.k}">${KIMG[g.k]}${g.ms.length > 1 ? `<b>${g.ms.length}</b>` : ''}</span>`).join('');
+  div.onmouseenter = () => { div.classList.add('hot'); showTip(`<b>${esc(CN(d.country))}</b><br>` + ms.map(m => `<span style="color:${typeOf(m.type).color}">●</span> ${esc(L(m, 'acronym'))} <span style="color:#97abbd">${esc(TS(typeOf(m.type)))}</span>`).join('<br>')); };
   div.onmouseleave = () => { div.classList.remove('hot'); showTip(null); };
   div.onclick = e => { e.stopPropagation(); onCountryClick(d.country); };
   return div;
 }
+const KIND = m => { const t = typeOf(m.type); return t.id === 'pko' ? 'pko' : t.group === 'spm' ? 'spm' : t.id === 'sup' ? 'sup' : (t.cat === 'nonun' || t.cat === 'embargo' || /^ch7/.test(t.id)) ? 'nonun' : 'spm'; };
+const KORDER = ['pko', 'spm', 'sup', 'nonun'];
+const KIMG_ = () => ({ pko:`<img src="${LOGO.pko}" alt="">`, spm:`<img src="${LOGO.spm}" alt="">`, sup:`<img src="${LOGO.sup}" alt="">`,
+  nonun:'<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6.2c0 5.1-3.4 8.4-8 9.8-4.6-1.4-8-4.7-8-9.8V5.5z" fill="#E8553E" stroke="#fff" stroke-width="1.4"/><text x="12" y="15.2" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Segoe UI,system-ui,sans-serif">VII</text></svg>' });
+let KIMG_c; const KIMG = new Proxy({}, { get: (_, k) => (KIMG_c = KIMG_c || KIMG_())[k] });
 let drawPaths = [], stems = [];
 function setPaths() { globe.pathsData([...drawPaths, ...stems]); }
-const STEM_ALT = [0.045, 0.075, 0.105];
+const STEM_ALT = [0.05, 0.07, 0.09];
 function stemAlt(k) { let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STEM_ALT[h % STEM_ALT.length]; }
 function updateMarkers() {
   const data = [];
@@ -156,10 +159,10 @@ function updateMarkers() {
   stems = [];
   for (const [k, g] of Object.entries(byC)) {
     const ll = g.pos || CENTROID[g.country]; if (!ll) continue;
-    const alt = stemAlt(k), col = typeOf(g.ms[0].type).color;
+    const alt = stemAlt(g.country), col = typeOf(g.ms[0].type).color;
     data.push({ base:true, color:col, lat:ll[0], lng:ll[1], key:'b' + k + col });
     data.push({ country:g.country, lat:ll[0], lng:ll[1], alt, missions:g.ms, key:k + g.ms.map(m => m.uid).join() + lang });
-    stems.push({ stem:true, color:'rgba(214,241,255,.8)', pts:[[ll[1], ll[0], 0.01], [ll[1], ll[0], alt]] });
+    stems.push({ stem:true, color:'rgba(214,241,255,.7)', pts:[[ll[1], ll[0], 0.01], [ll[1], ll[0], alt]] });
   }
   setPaths();
   if (form && form.pos) data.push({ preview:true, lat:form.pos[0], lng:form.pos[1], key:'pv' + form.pos.join() });
