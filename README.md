@@ -2,8 +2,9 @@
 
 Interactive 3D globe of United Nations peace operations, 1948 to today, in the six official UN languages.
 
-**Open it:** `index.html` is self-contained (works offline). With GitHub Pages enabled it is served at
-`https://cedricsx-web.github.io/dppamap/`.
+**Open it:** two self-contained files (they work offline):
+- `index.html` – consultation only (no editing buttons). With GitHub Pages: `https://cedricsx-web.github.io/dppamap/`
+- `update.html` – the same globe with editing (missions, borders, save / data): `https://cedricsx-web.github.io/dppamap/update.html`
 
 ## What it shows
 1. **UN missions**
@@ -25,7 +26,7 @@ the 17 Non-Self-Governing Territories, editable borders and missions, statistics
 - Natural Earth / world-atlas borders, NASA Blue Marble imagery
 
 ## Editing
-Edit in the browser (✎ Edit), then **Download updated HTML** and replace `index.html`.
+Open `update.html`, edit in the browser (✎ Edit), then **Download updated HTML**. Send that file to be rebuilt, or replace `update.html` with it; `index.html` is the same file with editing switched off (`VIEW_ONLY = true`) and never reads edits saved in the browser.
 
 ## Rebuilding from source (`src/`)
 `python3 data.py && python3 i18n_build.py && python3 spm_apply.py && node build5.mjs`

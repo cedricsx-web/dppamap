@@ -145,5 +145,6 @@ h=h.replace('/*__GLOBE_LIB__*/',()=>fs.readFileSync('node_modules/globe.gl/dist/
  .replace('/*__PC_LIB__*/',()=>fs.readFileSync('node_modules/polygon-clipping/dist/polygon-clipping.umd.min.js','utf8'))
  .replace('__DATA__',()=>JSON.stringify(data,null,1).replace(/</g,'\\u003c'))
  .replace('__TEXTURE__',()=>fs.readFileSync('tex.jpg').toString('base64'))
+ .replace('__TEXTURE_LO__',()=>fs.readFileSync('tex_lo.jpg').toString('base64'))
  .replace('__WORLD__',()=>JSON.stringify({type:'FeatureCollection',features:out})).replace('__I18N__',()=>JSON.stringify(bundle).replace(/</g,'\\u003c'));
-fs.writeFileSync('un_peace_operations_globe.html',h); console.log((h.length/1e6).toFixed(2)+'MB');
+fs.writeFileSync('un_peace_operations_globe.html',h); fs.writeFileSync('update.html',h); fs.writeFileSync('index.html',h.replace('/*__VIEWONLY__*/false','/*__VIEWONLY__*/true')); console.log((h.length/1e6).toFixed(2)+'MB');

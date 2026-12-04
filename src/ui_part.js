@@ -72,9 +72,9 @@ function countryFill(name) {
 /* ---------------- globe ---------------- */
 const el = document.getElementById('globe');
 const globe = Globe()(el)
-  .globeImageUrl(TEXTURE).backgroundColor('#02060c')
+  .globeImageUrl(TEXTURE_LO).backgroundColor('#02060c')
   .showAtmosphere(true).atmosphereColor('#5fb8ff').atmosphereAltitude(0.15)
-  .polygonsData(FEATURES)
+  .polygonsData([])
   .polygonAltitude(d => activeIn(d.properties.name).length ? 0.008 : 0.004)
   .polygonCapColor(d => { const f = countryFill(d.properties.name); return nsgtOn && f === 'rgba(0,0,0,0)' && nsgtOfFeature(d.properties) ? 'rgba(46,224,208,.30)' : f; })
   .polygonSideColor(() => 'rgba(0,158,219,.2)')
@@ -96,7 +96,23 @@ const globe = Globe()(el)
   .htmlElement(d => markerEl(d));
 
 globe.controls().autoRotate = true; globe.controls().autoRotateSpeed = 0.3;
-globe.pointOfView({ lat: 15, lng: 20, altitude: 2.3 });
+globe.pointOfView({ lat: 15, lng: 20, altitude: 9 });   // starts small and far away, grows when ready
+/* fast start: low-res Earth first, countries added a few per frame, then zoom in and swap to the sharp texture */
+(function progressiveStart() {
+  const order = FEATURES.slice().sort((a, b) => (b.properties.name === 'Russia') - (a.properties.name === 'Russia'));
+  let i = 0; const STEP = 60, shown = [];
+  const step = () => {
+    if (i === 0) {   // first frame: hide the loader, the small globe starts growing while countries stream in
+      const ld = document.getElementById('loader'); if (ld) { ld.classList.add('done'); setTimeout(() => ld.remove(), 700); }
+      globe.pointOfView({ lat: 15, lng: 20, altitude: isPhone() ? 3.2 : 2.3 }, 2200);
+    }
+    shown.push(...order.slice(i, i + STEP)); i += STEP; globe.polygonsData(shown.slice());
+    if (i < order.length) return requestAnimationFrame(() => setTimeout(step, 0));
+    polyReady = true; globe.polygonsData(FEATURES);
+    setTimeout(() => { const im = new Image(); im.onload = () => globe.globeImageUrl(TEXTURE); im.src = TEXTURE; }, 1500);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(step, 0)));
+})();
 el.addEventListener('pointerdown', () => globe.controls().autoRotate = false);
 addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); drawHist(); });
 // phone layout: filters drawer, one panel at a time
@@ -106,7 +122,6 @@ document.getElementById('panelsBtn').onclick = function () { const off = documen
 document.getElementById('sideBtn').onclick = () => { document.body.classList.toggle('side-open'); if (document.body.classList.contains('side-open')) document.getElementById('card').classList.remove('open'); };
 new MutationObserver(() => { if (isPhone() && document.getElementById('card').classList.contains('open')) document.body.classList.remove('side-open'); })
   .observe(document.getElementById('card'), { attributes: true, attributeFilter: ['class'] });
-if (isPhone()) globe.pointOfView({ altitude: 3.2 }, 0);
 function recolor() { globe.polygonCapColor(globe.polygonCapColor()); }
 
 /* one marker per country: a ring split by mission, count in the middle */

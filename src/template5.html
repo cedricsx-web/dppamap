@@ -41,6 +41,16 @@
   #side { position:absolute; left:20px; top:76px; bottom:118px; width:300px; z-index:5; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
   #side > .sec { flex:none; }
 
+
+  /* start-up loader: a small spinning globe until the real one is ready */
+  #loader { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#02060c; transition:opacity .6s; pointer-events:none; }
+  #loader.done { opacity:0; }
+  #loader .lg { width:88px; height:88px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #6fc7ff 0%, #1d6fb3 45%, #0a2c52 80%, #04152a 100%);
+    box-shadow:0 0 28px rgba(95,184,255,.45), inset -10px -8px 18px rgba(0,0,0,.55); position:relative; overflow:hidden; }
+  #loader .lg::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,.18) 14px 15.5px); border-radius:50%; animation:lgspin 2.2s linear infinite; }
+  #loader .lt { color:#7fc8f0; font:600 13px "Segoe UI",system-ui,sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+  @keyframes lgspin { from { transform:translateX(-15.5px); } to { transform:translateX(0); } }
+  body.viewonly #editBtn, body.viewonly #bordersBtn, body.viewonly #menuBtn { display:none !important; }
   /* panels switch */
   #panelsBtn { display:inline-flex; align-items:center; gap:7px; }
   #panelsBtn .sw2 { width:26px; height:15px; border-radius:9px; background:rgba(255,255,255,.18); position:relative; flex:none; transition:background .15s; }
@@ -230,6 +240,7 @@
 </style>
 </head>
 <body>
+<div id="loader"><div class="lg"></div><div class="lt">UN Peace Operations</div></div>
 <div id="globe"></div>
 
 <header>
@@ -317,9 +328,12 @@
 <script>
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;  // captured before the app changes the page
 const TEXTURE = "data:image/jpeg;base64,__TEXTURE__";
+const TEXTURE_LO = "data:image/jpeg;base64,__TEXTURE_LO__";
 const BASE = __WORLD__;
 const TODAY = new Date().getFullYear();
 const LS_KEY = 'un-peace-globe-data';
+const VIEW_ONLY = /*__VIEWONLY__*/false;   // index.html = consultation only, update.html = editing
+if (VIEW_ONLY) document.body.classList.add('viewonly');
 /* ---------------- languages (UN official languages) ---------------- */
 const I18N = __I18N__;
 let lang = (() => { try { const s = localStorage.getItem('un-peace-globe-lang'); if (s && I18N.ui[s]) return s; } catch (e) {}
@@ -331,7 +345,7 @@ const EMBEDDED = JSON.parse(document.getElementById('mission-data').textContent)
 const LEGACY_M = { 'Taiwan':'China', 'Kosovo':'Serbia', 'Somaliland':'Somalia', 'Cyprus (north)':'Cyprus', 'Norfolk Island':'Norfolk Island (Australia)' };
 let DB = EMBEDDED, migrated = false;
 try {
-  const local = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+  const local = VIEW_ONLY ? null : JSON.parse(localStorage.getItem(LS_KEY) || 'null');
   if (local && local.savedAt > EMBEDDED.savedAt) {
     if ((local.dataVersion || 0) < (EMBEDDED.dataVersion || 0)) { DB = migrate(local, EMBEDDED); migrated = true; }
     else DB = local;
@@ -376,6 +390,7 @@ const typeOf = id => DB.types.find(t => t.id === id) || { name:'—', color:'#88
      drawn    [ { id, name, ring:[[lng,lat],...] } ]  -> carved out of whatever it overlaps
 ---------------------------------------------------------- */
 const PC = polygonClipping;
+let polyReady = false;
 let UCACHE = new Map(), FCACHE = new Map(), FEATURES = [], COUNTRY_NAMES = [], CENTROID = {}, ALIAS = {}, GROUP = {}, PIECES = {};
 // entities merged into a Member State (UN practice): old names in saved data still point to the right country
 const LEGACY = { 'Taiwan':'China', 'Kosovo':'Serbia', 'Somaliland':'Somalia', 'Cyprus (north)':'Cyprus', 'Norfolk Island':'Norfolk Island (Australia)' };
@@ -467,7 +482,7 @@ function buildMap() {
   }
   FCACHE = newCache;
   COUNTRY_NAMES = Object.keys(GROUP).sort((a, b) => a.localeCompare(b));
-  try { globe.polygonsData(FEATURES); } catch (e) { /* globe not created yet on first build */ }
+  try { if (polyReady) globe.polygonsData(FEATURES); } catch (e) { /* globe not created yet on first build */ }
 }
 buildMap();
 
@@ -545,9 +560,9 @@ function countryFill(name) {
 /* ---------------- globe ---------------- */
 const el = document.getElementById('globe');
 const globe = Globe()(el)
-  .globeImageUrl(TEXTURE).backgroundColor('#02060c')
+  .globeImageUrl(TEXTURE_LO).backgroundColor('#02060c')
   .showAtmosphere(true).atmosphereColor('#5fb8ff').atmosphereAltitude(0.15)
-  .polygonsData(FEATURES)
+  .polygonsData([])
   .polygonAltitude(d => activeIn(d.properties.name).length ? 0.008 : 0.004)
   .polygonCapColor(d => { const f = countryFill(d.properties.name); return nsgtOn && f === 'rgba(0,0,0,0)' && nsgtOfFeature(d.properties) ? 'rgba(46,224,208,.30)' : f; })
   .polygonSideColor(() => 'rgba(0,158,219,.2)')
@@ -569,7 +584,23 @@ const globe = Globe()(el)
   .htmlElement(d => markerEl(d));
 
 globe.controls().autoRotate = true; globe.controls().autoRotateSpeed = 0.3;
-globe.pointOfView({ lat: 15, lng: 20, altitude: 2.3 });
+globe.pointOfView({ lat: 15, lng: 20, altitude: 9 });   // starts small and far away, grows when ready
+/* fast start: low-res Earth first, countries added a few per frame, then zoom in and swap to the sharp texture */
+(function progressiveStart() {
+  const order = FEATURES.slice().sort((a, b) => (b.properties.name === 'Russia') - (a.properties.name === 'Russia'));
+  let i = 0; const STEP = 60, shown = [];
+  const step = () => {
+    if (i === 0) {   // first frame: hide the loader, the small globe starts growing while countries stream in
+      const ld = document.getElementById('loader'); if (ld) { ld.classList.add('done'); setTimeout(() => ld.remove(), 700); }
+      globe.pointOfView({ lat: 15, lng: 20, altitude: isPhone() ? 3.2 : 2.3 }, 2200);
+    }
+    shown.push(...order.slice(i, i + STEP)); i += STEP; globe.polygonsData(shown.slice());
+    if (i < order.length) return requestAnimationFrame(() => setTimeout(step, 0));
+    polyReady = true; globe.polygonsData(FEATURES);
+    setTimeout(() => { const im = new Image(); im.onload = () => globe.globeImageUrl(TEXTURE); im.src = TEXTURE; }, 1500);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(step, 0)));
+})();
 el.addEventListener('pointerdown', () => globe.controls().autoRotate = false);
 addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); drawHist(); });
 // phone layout: filters drawer, one panel at a time
@@ -579,7 +610,6 @@ document.getElementById('panelsBtn').onclick = function () { const off = documen
 document.getElementById('sideBtn').onclick = () => { document.body.classList.toggle('side-open'); if (document.body.classList.contains('side-open')) document.getElementById('card').classList.remove('open'); };
 new MutationObserver(() => { if (isPhone() && document.getElementById('card').classList.contains('open')) document.body.classList.remove('side-open'); })
   .observe(document.getElementById('card'), { attributes: true, attributeFilter: ['class'] });
-if (isPhone()) globe.pointOfView({ altitude: 3.2 }, 0);
 function recolor() { globe.polygonCapColor(globe.polygonCapColor()); }
 
 /* one marker per country: a ring split by mission, count in the middle */
