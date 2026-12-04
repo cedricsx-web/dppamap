@@ -1,5 +1,5 @@
 /* ---------------- state ---------------- */
-let year = Math.min(TODAY, 2027), editing = false, hidden = new Set(), query = '';
+let year = Math.min(TODAY, 2027), editing = false, picked = new Set(), query = '';
 let hovered = null, selected = null, form = null, bordersMode = false, draw = null; // form = mission being edited (copy)
 
 const TODAY_ISO = new Date().toISOString().slice(0, 10);
@@ -7,7 +7,8 @@ const isActive = (m, y) => m.start <= y && (m.end == null || m.end === '' || m.e
 let legal = 'all', cat = 'all', nsgtOn = false, lastView = null;
 const legalOK = m => legal === 'all' || (legal === 'ch7' ? !!m.ch7 : !m.ch7);
 const catOK = m => cat === 'all' || (typeOf(m.type).cat || 'un') === cat;
-const passes = m => !hidden.has(m.type) && legalOK(m) && catOK(m);
+const typeOn = id => !picked.size || picked.has(id);
+const passes = m => typeOn(m.type) && legalOK(m) && catOK(m);
 const visible = m => passes(m) && isActive(m, year);
 function activeIn(country) { return DB.missions.filter(m => visible(m) && m.countries.some(c => resolveC(c) === country)); }
 const yrs = m => `${m.start} – ${m.end ?? T('present')}`;
@@ -89,9 +90,9 @@ const globe = Globe()(el)
   .onPolygonClick((d, ev, co) => { if (placing) return placeAt(co); if (draw) return addDrawPoint(co); if (bordersMode) return openTerritory(d); onCountryClick(d.properties.name); })
   .onGlobeClick(co => { if (placing) return placeAt(co); if (draw) addDrawPoint(co); })
   .pointsData([]).pointLat(p => p[1]).pointLng(p => p[0]).pointColor(() => '#ffb020').pointAltitude(0.013).pointRadius(0.25)
-  .pathsData([]).pathPoints(p => p).pathPointLat(p => p[1]).pathPointLng(p => p[0]).pathPointAlt(0.013).pathColor(() => '#ffb020').pathStroke(2)
+  .pathsData([]).pathPoints(p => p.stem ? p.pts : p).pathPointLat(p => p[1]).pathPointLng(p => p[0]).pathPointAlt(p => p[2] ?? 0.013).pathColor(p => p.stem ? p.color : '#ffb020').pathStroke(p => p.stem ? 1.8 : 2).pathTransitionDuration(0)
   .htmlElementsData([])
-  .htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.012)
+  .htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(d => d.alt ?? 0.012)
   .htmlElement(d => markerEl(d));
 
 globe.controls().autoRotate = true; globe.controls().autoRotateSpeed = 0.3;
@@ -120,35 +121,47 @@ function markerEl(d) {
     div.onclick = e => { e.stopPropagation(); nsgtCard(t); };
     return div;
   }
-  const n = d.missions.length, r = n > 1 ? 11 : 7, C = 2 * Math.PI * r, w = n > 1 ? 5 : 4, size = 2 * r + w + 2;
-  let segs = '';
-  d.missions.forEach((m, i) => {
-    const len = C / n, gap = n > 1 ? 1.6 : 0;
-    segs += `<circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" stroke="${typeOf(m.type).color}" stroke-width="${w}"
-      stroke-dasharray="${len - gap} ${C - len + gap}" stroke-dashoffset="${-i * len}" transform="rotate(-90 ${size/2} ${size/2})"/>`;
-  });
-  const div = document.createElement('div');
-  div.innerHTML = `<svg width="${size}" height="${size}"><circle r="${r}" cx="${size/2}" cy="${size/2}" fill="rgba(6,16,28,.85)"/>${segs}
-    ${n > 1 ? `<text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Segoe UI,system-ui,sans-serif">${n}</text>` : ''}</svg>`;
-  div.style.cssText = 'transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))';
-  div.onmouseenter = () => showTip(`<b>${esc(CN(d.country))}</b><br>` + d.missions.map(m => `<span style="color:${typeOf(m.type).color}">●</span> ${esc(L(m, 'acronym'))} <span style="color:#97abbd">${esc(TN(typeOf(m.type)))}</span>`).join('<br>'));
-  div.onmouseleave = () => showTip(null);
+  if (d.base) { const div = document.createElement('div');
+    div.style.cssText = `width:7px;height:7px;border-radius:50%;background:${d.color};box-shadow:0 0 0 2px rgba(6,16,28,.85),0 0 6px ${d.color};transform:translate(-50%,-50%);pointer-events:none`;
+    return div; }
+  // label floating above the country, on top of its stem
+  const MAX = 2, ms = d.missions, div = document.createElement('div');
+  const short = t => {
+    if (t.length <= 16) return t;
+    const R = [[/(?:Envoy|Representative|Adviser)\b.*?\b(?:for|on|to|in)\s+(?:the\s+)?(.+)$/i, 'Envoy · '], [/^Panel of Experts.*?\b(?:on|for)\s+(?:the\s+)?(.+)$/i, 'Panel · '],
+      [/^Group of Experts.*?\bon\s+(?:the\s+)?(.+)$/i, 'Experts · '], [/^Support to the (.+)$/i, '']];
+    for (const [re, p] of R) { const m = t.match(re); if (m) { t = p + m[1].replace(/Democratic Republic of the Congo/, 'DRC').replace(/ Region$/, ''); break; } }
+    return t.length > 22 ? t.slice(0, 21).trimEnd() + '…' : t; };
+  div.className = 'pin';
+  div.innerHTML = ms.slice(0, MAX).map(m => `<span style="--c:${typeOf(m.type).color}">${esc(short(L(m, 'acronym')))}</span>`).join('')
+    + (ms.length > MAX ? `<span class="more">+${ms.length - MAX}</span>` : '');
+  div.onmouseenter = () => { div.classList.add('hot'); showTip(`<b>${esc(CN(d.country))}</b><br>` + ms.map(m => `<span style="color:${typeOf(m.type).color}">●</span> ${esc(L(m, 'acronym'))} <span style="color:#97abbd">${esc(TN(typeOf(m.type)))}</span>`).join('<br>')); };
+  div.onmouseleave = () => { div.classList.remove('hot'); showTip(null); };
   div.onclick = e => { e.stopPropagation(); onCountryClick(d.country); };
   return div;
 }
+let drawPaths = [], stems = [];
+function setPaths() { globe.pathsData([...drawPaths, ...stems]); }
+const STEM_ALT = [0.045, 0.075, 0.105];
+function stemAlt(k) { let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STEM_ALT[h % STEM_ALT.length]; }
 function updateMarkers() {
   const data = [];
-  if (bordersMode) return globe.htmlElementsData([]);
+  if (bordersMode) { stems = []; setPaths(); return globe.htmlElementsData([]); }
   const byC = {};
   DB.missions.filter(visible).forEach(m => {
     const c = resolveC(m.countries[0]); if (!c) return;
     const k = m.pos ? c + '@' + m.pos.map(x => x.toFixed(3)).join(',') : c;
     (byC[k] = byC[k] || { country:c, pos:m.pos, ms:[] }).ms.push(m);
   });
+  stems = [];
   for (const [k, g] of Object.entries(byC)) {
     const ll = g.pos || CENTROID[g.country]; if (!ll) continue;
-    data.push({ country:g.country, lat:ll[0], lng:ll[1], missions:g.ms, key:k + g.ms.map(m => m.uid).join() + lang });
+    const alt = stemAlt(k), col = typeOf(g.ms[0].type).color;
+    data.push({ base:true, color:col, lat:ll[0], lng:ll[1], key:'b' + k + col });
+    data.push({ country:g.country, lat:ll[0], lng:ll[1], alt, missions:g.ms, key:k + g.ms.map(m => m.uid).join() + lang });
+    stems.push({ stem:true, color:'rgba(214,241,255,.8)', pts:[[ll[1], ll[0], 0.01], [ll[1], ll[0], alt]] });
   }
+  setPaths();
   if (form && form.pos) data.push({ preview:true, lat:form.pos[0], lng:form.pos[1], key:'pv' + form.pos.join() });
   if (nsgtOn) NSGT().filter(t => nsgtListed(t, year)).forEach(t => data.push({ nsgt:t, lat:t.lat, lng:t.lng, key:'ns' + t.id + lang }));
   globe.htmlElementsData(data);
@@ -193,13 +206,14 @@ const ICON = { pko: img('pko'), spm: img('spm'), sup: img('sup'),
 let collapsed = new Set(JSON.parse((() => { try { return localStorage.getItem('un-peace-globe-tree') } catch (e) { return null } })() || '[]'));
 const saveTree = () => { try { localStorage.setItem('un-peace-globe-tree', JSON.stringify([...collapsed])) } catch (e) {} };
 const cntActive = ids => DB.missions.filter(m => ids.includes(m.type) && legalOK(m) && isActive(m, year)).length;
+const CHEV = open => `<svg viewBox="0 0 16 16" width="16" height="16" style="transition:transform .15s;transform:rotate(${open ? 90 : 0}deg)"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function treeRow(label, ids, depth, icon, extra, node) {
   const row = document.createElement('div'); row.className = 'type-row'; row.style.paddingInlineStart = (depth * 14 + (node ? 0 : 16)) + 'px';
-  const on = ids.some(id => !hidden.has(id)), all = ids.every(id => !hidden.has(id));
+  const on = ids.some(id => picked.has(id)), all = ids.every(id => picked.has(id));
   row.innerHTML = `<label><input type="checkbox" ${on ? 'checked' : ''}>${icon || ''}<span style="${depth ? '' : 'font-weight:600'}">${esc(label)}</span></label><span class="n">${cntActive(ids)}${extra || ''}</span>`;
   const cb = row.querySelector('input'); cb.indeterminate = on && !all;
-  cb.onchange = e => { ids.forEach(id => e.target.checked ? hidden.delete(id) : hidden.add(id)); refresh(); };
-  if (node) { const tg = document.createElement('button'); tg.className = 'tog'; tg.textContent = collapsed.has(node) ? '▸' : '▾'; tg.setAttribute('aria-expanded', !collapsed.has(node));
+  cb.onchange = e => { ids.forEach(id => e.target.checked ? picked.add(id) : picked.delete(id)); refresh(); };
+  if (node) { const tg = document.createElement('button'); tg.className = 'tog'; tg.innerHTML = CHEV(!collapsed.has(node)); tg.setAttribute('aria-expanded', !collapsed.has(node));
     tg.onclick = () => { collapsed.has(node) ? collapsed.delete(node) : collapsed.add(node); saveTree(); renderTypes(); }; row.prepend(tg); }
   return row;
 }
@@ -215,7 +229,7 @@ function typeRow(t, depth) {
 }
 function renderTypes() {
   const box = document.getElementById('types'); box.innerHTML = '';
-  const sec = document.getElementById('typesHead'); if (sec) sec.querySelector('.tog').textContent = collapsed.has('all') ? '▸' : '▾';
+  const sec = document.getElementById('typesHead'); if (sec) sec.querySelector('.tog').innerHTML = CHEV(!collapsed.has('all'));
   box.style.display = collapsed.has('all') ? 'none' : '';
   document.getElementById('addType').style.display = collapsed.has('all') ? 'none' : '';
   for (const c of ['un', 'nonun']) {
@@ -541,7 +555,7 @@ function drawHist() {
   const W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
   const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
   const [lo, hi] = yearRange(), n = hi - lo + 1, bw = W / n;
-  const types = DB.types.filter(t => !hidden.has(t.id));
+  const types = DB.types.filter(t => typeOn(t.id));
   const counts = []; let max = 1;
   for (let y = lo; y <= hi; y++) { const row = types.map(t => DB.missions.filter(m => m.type === t.id && legalOK(m) && catOK(m) && isActive(m, y)).length); counts.push(row); max = Math.max(max, row.reduce((a, b) => a + b, 0)); }
   counts.forEach((row, i) => {
@@ -803,7 +817,7 @@ function drawPanel() {
 function addDrawPoint(co) { if (!co || !draw) return; draw.pts.push([+co.lng.toFixed(3), +co.lat.toFixed(3)]); updDraw(); drawPanel(); setBanner(); }
 function updDraw() {
   globe.pointsData(draw ? draw.pts : []);
-  globe.pathsData(draw && draw.pts.length > 1 ? [draw.pts.length > 2 ? [...draw.pts, draw.pts[0]] : draw.pts] : []);
+  drawPaths = draw && draw.pts.length > 1 ? [draw.pts.length > 2 ? [...draw.pts, draw.pts[0]] : draw.pts] : []; setPaths();
 }
 function stopDraw() { draw = null; updDraw(); setBanner(); }
 
@@ -889,7 +903,7 @@ function statsPanel() {
     ${longest.map(({ m, d }) => `<div class="bar"><span>${esc(L(m, 'acronym'))} <small>${m.start}–${m.end ?? ''}</small></span><i style="width:${d / longest[0].d * 100}%;background:${typeOf(m.type).color}"></i><b>${esc(T('yearsN', { n: d }))}</b></div>`).join('')}
     <p class="empty" style="padding:12px 0 0;font-size:11.5px">${esc(T('statsNote'))}${pkoTotal === 71 ? ' ' + esc(T('statsPko')) : ''}</p>`;
   body.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => {
-    hidden = new Set(DB.types.map(t => t.id).filter(id => id !== tr.dataset.t)); legal = 'all'; cat = 'all';
+    picked = new Set([tr.dataset.t]); legal = 'all'; cat = 'all';
     document.getElementById('legal').value = 'all'; document.getElementById('catSel').value = 'all'; refresh();
   });
   card.classList.add('open'); card.scrollTop = 0;
