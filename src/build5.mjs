@@ -123,6 +123,23 @@ data.dataVersion=14;
 for(const f of out) delete f.properties.iso;
 for(const l in STATUS_UI) Object.assign(B.ui[l],STATUS_UI[l]);
 const bundle={status,adm,admNote,ui:B.ui,notes:B.notes,cities:B.cities,countries};
+
+// --- lighter geometry: Douglas-Peucker per ring + 3-decimal rounding (faster globe start)
+const TOL = +(process.env.SIMP ?? 0.04);
+function dp(pts, tol) { if (pts.length < 5) return pts; const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1; const st = [[0, pts.length - 1]];
+  while (st.length) { const [a, b] = st.pop(); let md = -1, mi = -1; const [x1, y1] = pts[a], [x2, y2] = pts[b], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1e-12;
+    for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * pts[i][0] - dx * pts[i][1] + x2 * y1 - y2 * x1) / L; if (d > md) { md = d; mi = i; } }
+    if (md > tol) { keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+  return pts.filter((_, i) => keep[i]); }
+const rnd = p => [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000];
+let vB = 0, vA = 0;
+function dpRing(r, tol) { if (r.length < 6) return r; const n = r.length - 1; let fi = 1, fd = -1;
+  for (let i = 1; i < n; i++) { const d = Math.hypot(r[i][0] - r[0][0], r[i][1] - r[0][1]); if (d > fd) { fd = d; fi = i; } }
+  const A = dp(r.slice(0, fi + 1), tol), B = dp(r.slice(fi, n + 1), tol); return [...A, ...B.slice(1)]; }
+function ring(r) { vB += r.length; let o = dpRing(r, TOL); if (o.length < 4) o = r; o = o.map(rnd); vA += o.length; return o; }
+for (const f of out) { const g = f.geometry; if (!g) continue;
+  if (g.type === 'Polygon') g.coordinates = g.coordinates.map(ring); else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map(p => p.map(ring)); }
+console.log('vertices', vB, '->', vA);
 let h=fs.readFileSync('template5.html','utf8');
 h=h.replace('/*__GLOBE_LIB__*/',()=>fs.readFileSync('node_modules/globe.gl/dist/globe.gl.min.js','utf8'))
  .replace('/*__PC_LIB__*/',()=>fs.readFileSync('node_modules/polygon-clipping/dist/polygon-clipping.umd.min.js','utf8'))

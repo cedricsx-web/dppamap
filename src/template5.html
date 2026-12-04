@@ -480,7 +480,7 @@ const isActive = (m, y) => m.start <= y && (m.end == null || m.end === '' || m.e
 let legal = 'all', cat = 'all', nsgtOn = false, lastView = null;
 const legalOK = m => legal === 'all' || (legal === 'ch7' ? !!m.ch7 : !m.ch7);
 const catOK = m => cat === 'all' || (typeOf(m.type).cat || 'un') === cat;
-const typeOn = id => !picked.size || picked.has(id);
+const typeOn = id => picked.has(id);   // nothing ticked = empty map
 const passes = m => typeOn(m.type) && legalOK(m) && catOK(m);
 const visible = m => passes(m) && isActive(m, year);
 function activeIn(country) { return DB.missions.filter(m => visible(m) && m.countries.some(c => resolveC(c) === country)); }
